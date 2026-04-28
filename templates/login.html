@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; min-height: calc(100vh - 12rem); background: white; border-radius: var(--ac-radius-lg); overflow: hidden; box-shadow: var(--ac-shadow-lg); border: 1px solid var(--ac-border);">
+    
+    <!-- Left Side: Branding & Info -->
+    <div style="flex: 1; background: var(--ac-bg-dark); color: white; padding: 4rem; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;">
+        <!-- Abstract Background Shape -->
+        <div style="position: absolute; top: -10%; right: -10%; width: 300px; height: 300px; background: var(--ac-primary); opacity: 0.1; filter: blur(60px); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: -10%; left: -10%; width: 250px; height: 250px; background: var(--ac-secondary); opacity: 0.1; filter: blur(60px); border-radius: 50%;"></div>
+
+        <div style="position: relative; z-index: 1;">
+            <div style="background: rgba(16, 185, 129, 0.1); width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; border: 1px solid rgba(16, 185, 129, 0.2);">
+                <span style="font-size: 2rem; color: var(--ac-primary);">✚</span>
+            </div>
+            <h1 style="color: white; font-size: 3rem; margin-bottom: 1.5rem;">Clinical Security Gateway</h1>
+            <p style="font-size: 1.1rem; opacity: 0.8; max-width: 400px; line-height: 1.6; margin-bottom: 3rem;">
+                Authorized personnel access only. Please authenticate using your clinical credentials or institutional identity provider.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; margin-bottom: 0.5rem;">Protocol</div>
+                    <div style="font-weight: 700;">AES-256 GCM</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; margin-bottom: 0.5rem;">Compliance</div>
+                    <div style="font-weight: 700;">HIPAA / GDPR</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div style="flex: 1; padding: 4rem; display: flex; align-items: center; justify-content: center; background: #fafafa;">
+        <div style="width: 100%; max-width: 400px;" class="animate-fade-in">
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--ac-bg-dark);">Sign In</h2>
+            <p style="color: var(--ac-text-muted); margin-bottom: 2.5rem;">Welcome back. Please enter your details.</p>
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-weight: 600; font-size: 0.85rem; color: var(--ac-bg-dark); margin-bottom: 0.5rem;">Work Email</label>
+                    <input type="email" name="email" class="nm-input" placeholder="name@yenepoya.edu.in" required>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <label style="font-weight: 600; font-size: 0.85rem; color: var(--ac-bg-dark);">Security Code</label>
+                        <a href="{{ url_for('reset_request') }}" style="font-size: 0.8rem; font-weight: 600;">Lost access?</a>
+                    </div>
+                    <div style="position: relative;">
+                        <input type="password" id="password" name="password" class="nm-input" placeholder="••••••••" required>
+                        <button type="button" onclick="togglePassword('password')" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--ac-text-muted);">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; border-radius: var(--ac-radius); font-size: 1rem;">
+                    Authorize Access
+                </button>
+            </form>
+
+            <div style="margin: 2rem 0; display: flex; align-items: center; gap: 1rem;">
+                <div style="flex: 1; height: 1px; background: var(--ac-border);"></div>
+                <span style="font-size: 0.7rem; color: var(--ac-text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Institutional Login</span>
+                <div style="flex: 1; height: 1px; background: var(--ac-border);"></div>
+            </div>
+
+            <a href="{{ url_for('login_google') }}" class="btn btn-outline" style="width: 100%; padding: 0.85rem; border-radius: var(--ac-radius);">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt="Google">
+                Sign in with Google
+            </a>
+
+            <div style="margin-top: 2.5rem; text-align: center; color: var(--ac-text-muted); font-size: 0.9rem;">
+                System onboarding? <a href="{{ url_for('signup') }}" style="font-weight: 700;">Create Identity</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword(id) {
+        const input = document.getElementById(id);
+        input.type = input.type === 'password' ? 'text' : 'password';
+    }
+</script>
+{% endblock %}

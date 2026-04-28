@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade-in" style="max-width: 450px; margin: 4rem auto;">
+    <div class="card" style="text-align: center; border-top: 4px solid var(--ac-accent);">
+        <div style="background: #fffbeb; width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; border: 1px solid var(--ac-accent);">
+            <span style="font-size: 1.5rem;">🔑</span>
+        </div>
+        
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--ac-bg-dark);">Identity Recovery</h2>
+        <p style="color: var(--ac-text-muted); margin-bottom: 2.5rem; font-size: 0.95rem;">Enter your institutional email to begin the recovery protocol.</p>
+        
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="text-align: left; margin-bottom: 2rem;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: var(--ac-bg-dark); margin-bottom: 0.5rem;">Institutional Email</label>
+                <input type="email" name="email" class="nm-input" placeholder="name@yenepoya.edu.in" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; background: var(--ac-accent);">
+                Search Registry
+            </button>
+        </form>
+
+        <div style="margin-top: 2rem; font-size: 0.9rem;">
+            <a href="{{ url_for('login') }}" style="font-weight: 700; color: var(--ac-text-muted);">Back to Clinical Portal</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

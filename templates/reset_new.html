@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; min-height: calc(100vh - 12rem); justify-content: center; align-items: center;">
+    <div class="card" style="width: 100%; max-width: 480px; padding: 4rem; text-align: center;">
+        <div style="background: #f0fdf4; width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; border: 1px solid #bbf7d0;">
+            <span style="font-size: 1.5rem;">✨</span>
+        </div>
+        
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--ac-success);">Identity Restoration</h2>
+        <p style="color: var(--ac-text-muted); margin-bottom: 2.5rem;">Verification accepted. Please establish your new clinical security credentials.</p>
+        
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div style="text-align: left; margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--ac-text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">New Security Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="npass" name="password" class="nm-input" required minlength="4" placeholder="••••••••">
+                    <button type="button" onclick="togglePassword('npass')" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--ac-text-muted);">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 2.5rem;">
+                <label style="display: block; font-weight: 700; font-size: 0.85rem; color: var(--ac-text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">Confirm Security Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="cpass" name="confirm_password" class="nm-input" required minlength="4" placeholder="••••••••">
+                    <button type="button" onclick="togglePassword('cpass')" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--ac-text-muted);">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <script>
+                function togglePassword(id) {
+                    const input = document.getElementById(id);
+                    input.type = input.type === 'password' ? 'text' : 'password';
+                }
+            </script>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; border-radius: 1.25rem; background: var(--ac-success); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">
+                Update Identity Key
+            </button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

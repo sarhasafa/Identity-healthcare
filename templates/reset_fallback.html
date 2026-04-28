@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; min-height: calc(100vh - 12rem); justify-content: center; align-items: center;">
+    <div class="card" style="width: 100%; max-width: 500px; padding: 4rem; text-align: center;">
+        <div style="background: #fff1f2; width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; border: 1px solid #fecdd3;">
+            <span style="font-size: 1.5rem;">🧩</span>
+        </div>
+        
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--ac-danger);">Fragment Verification</h2>
+        <p style="color: var(--ac-text-muted); margin-bottom: 2.5rem; line-height: 1.6;">No MFA detected. Please verify your identity using the structural fragments of your last known password.</p>
+        
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div style="text-align: left; margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: 700; font-size: 0.8rem; color: var(--ac-text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                    First 2 characters <span style="color: var(--ac-primary); text-transform: none; font-weight: 600;">(Legacy Prefix)</span>
+                </label>
+                <input type="text" name="prefix" class="nm-input" required maxlength="2" placeholder="e.g. Dr" style="font-family: monospace; font-size: 1.2rem; text-align: center; letter-spacing: 0.5em;">
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 2.5rem;">
+                <label style="display: block; font-weight: 700; font-size: 0.8rem; color: var(--ac-text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                    Last 2 characters <span style="color: var(--ac-primary); text-transform: none; font-weight: 600;">(Legacy Suffix)</span>
+                </label>
+                <input type="text" name="suffix" class="nm-input" required maxlength="2" placeholder="e.g. 26" style="font-family: monospace; font-size: 1.2rem; text-align: center; letter-spacing: 0.5em;">
+            </div>
+
+            <button type="submit" class="btn btn-danger" style="width: 100%; padding: 1rem; border-radius: 1.25rem;">
+                Validate Identity Fragments
+            </button>
+        </form>
+
+        <div style="margin-top: 2rem; font-size: 0.9rem;">
+            <a href="{{ url_for('login') }}" style="color: var(--ac-text-muted); text-decoration: none; font-weight: 600;">Cancel and Return</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

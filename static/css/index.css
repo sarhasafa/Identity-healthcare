@@ -1,0 +1,307 @@
+/* ═══════════════════════════════════════════ */
+/*   Ayurvedic — Modern Clinical Design System   */
+/* ═══════════════════════════════════════════ */
+
+:root {
+    /* Color Palette */
+    --ac-primary: #10b981;
+    --ac-primary-dark: #059669;
+    --ac-primary-light: #d1fae5;
+    
+    --ac-secondary: #06b6d4;
+    --ac-secondary-dark: #0891b2;
+    
+    --ac-accent: #f59e0b;
+    --ac-danger: #ef4444;
+    --ac-success: #10b981;
+    --ac-warning: #f59e0b;
+    --ac-info: #3b82f6;
+
+    /* Neutrals */
+    --ac-bg-main: #f8fafc;
+    --ac-bg-surface: #ffffff;
+    --ac-bg-dark: #0f172a;
+    --ac-bg-dark-soft: #1e293b;
+    
+    --ac-text-main: #1e293b;
+    --ac-text-muted: #64748b;
+    --ac-text-light: #f1f5f9;
+    
+    --ac-border: #e2e8f0;
+    --ac-border-focus: #10b981;
+
+    /* Effects */
+    --ac-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --ac-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --ac-shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --ac-shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    --ac-radius: 0.75rem;
+    --ac-radius-lg: 1.25rem;
+    --ac-radius-full: 9999px;
+
+    /* Transitions */
+    --ac-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base Styles ── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--ac-bg-main);
+    color: var(--ac-text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--ac-bg-dark);
+    line-height: 1.2;
+}
+
+a {
+    color: var(--ac-primary);
+    text-decoration: none;
+    transition: var(--ac-transition);
+}
+
+a:hover {
+    color: var(--ac-primary-dark);
+}
+
+/* ── Layout ── */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+
+/* ── Components ── */
+
+/* Navigation */
+nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ac-border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--ac-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    background: var(--ac-primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 1.2rem;
+}
+
+/* Cards */
+.card {
+    background: var(--ac-bg-surface);
+    border: 1px solid var(--ac-border);
+    border-radius: var(--ac-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--ac-shadow);
+    transition: var(--ac-transition);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ac-shadow-md);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--ac-radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--ac-transition);
+    border: none;
+    gap: 0.5rem;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--ac-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--ac-primary-dark);
+    transform: scale(1.02);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--ac-border);
+    color: var(--ac-text-main);
+}
+
+.btn-outline:hover {
+    border-color: var(--ac-primary);
+    color: var(--ac-primary);
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: var(--ac-danger);
+}
+
+.btn-danger:hover {
+    background: var(--ac-danger);
+    color: white;
+}
+
+/* Inputs */
+.nm-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--ac-border);
+    border-radius: var(--ac-radius);
+    background: var(--ac-bg-main);
+    font-size: 1rem;
+    transition: var(--ac-transition);
+    outline: none;
+}
+
+.nm-input:focus {
+    border-color: var(--ac-primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+/* Badges */
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--ac-radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-primary { background: var(--ac-primary-light); color: var(--ac-primary-dark); }
+.badge-danger { background: #fee2e2; color: var(--ac-danger); }
+.badge-warning { background: #fef3c7; color: var(--ac-warning); }
+
+/* Tables */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--ac-radius);
+    border: 1px solid var(--ac-border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: var(--ac-bg-main);
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ac-text-muted);
+    border-bottom: 1px solid var(--ac-border);
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--ac-border);
+    font-size: 0.95rem;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* ── Dashboard Specifics ── */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.stats-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.stats-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--ac-primary-light);
+    color: var(--ac-primary);
+}
+
+/* ── Footer ── */
+footer {
+    margin-top: auto;
+    padding: 3rem 2rem;
+    background: var(--ac-bg-dark);
+    color: var(--ac-text-light);
+    text-align: center;
+}
+
+footer a {
+    color: var(--ac-primary);
+}

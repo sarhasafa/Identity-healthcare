@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade-in" style="max-width: 450px; margin: 4rem auto;">
+    <div class="card" style="text-align: center; border-top: 4px solid {% if request.args.get('reauth') %}var(--ac-danger){% else %}var(--ac-primary){% endif %};">
+        
+        <!-- Header -->
+        {% if request.args.get('reauth') %}
+        <div style="background: #fff1f2; border: 1px solid var(--ac-danger); border-radius: var(--ac-radius); padding: 1rem; margin-bottom: 2rem; text-align: left; display: flex; gap: 0.75rem;">
+            <span style="font-size: 1.5rem;">🚨</span>
+            <div>
+                <div style="font-weight: 800; color: var(--ac-danger); font-size: 0.75rem; text-transform: uppercase;">High-Risk Authorization</div>
+                <p style="font-size: 0.85rem; color: var(--ac-bg-dark); opacity: 0.8;">Verification required for clinical compliance.</p>
+            </div>
+        </div>
+        {% else %}
+        <div style="background: var(--ac-primary-light); width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 1px solid var(--ac-primary);">
+            <span style="font-size: 1.8rem;">🛡️</span>
+        </div>
+        {% endif %}
+
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--ac-bg-dark);">MFA Verification</h2>
+        <p style="color: var(--ac-text-muted); margin-bottom: 2.5rem; font-size: 0.95rem;">Enter the 6-digit code from your authenticator.</p>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="margin-bottom: 2rem;">
+                <input type="text" name="otp_code" class="nm-input" placeholder="000000" maxlength="6" required 
+                       style="text-align: center; font-size: 2.5rem; letter-spacing: 0.5em; font-weight: 800; height: 5rem;" 
+                       autofocus autocomplete="one-time-code">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; {% if request.args.get('reauth') %}background: var(--ac-danger);{% endif %}">
+                {% if request.args.get('reauth') %}Authorize Clinical Action{% else %}Verify Identity{% endif %}
+            </button>
+        </form>
+
+        <div style="margin-top: 2.5rem; padding: 1.25rem; background: var(--ac-bg-main); border-radius: var(--ac-radius); font-size: 0.8rem; color: var(--ac-text-muted); line-height: 1.5;">
+            Identity synchronization ensures that clinical actions are attributed to verified personnel, maintaining HIPAA audit integrity.
+        </div>
+    </div>
+</div>
+{% endblock %}

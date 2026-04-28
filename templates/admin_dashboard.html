@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Security Alert -->
+    {% if not current_user.is_2fa_enabled %}
+    <div style="background: var(--ac-primary-light); border: 1px solid var(--ac-primary); padding: 1.5rem 2rem; border-radius: var(--ac-radius-lg); margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--ac-shadow);">
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+            <div style="width: 48px; height: 48px; background: var(--ac-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white;">⚠️</div>
+            <div>
+                <div style="font-weight: 800; color: var(--ac-primary-dark); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Security Protocol Alert</div>
+                <div style="font-size: 0.95rem; color: var(--ac-primary-dark); opacity: 0.8;">Administrative access requires active Multi-Factor Authentication for full system control.</div>
+            </div>
+        </div>
+        <a href="{{ url_for('setup_2fa') }}" class="btn btn-primary">Enable Global MFA</a>
+    </div>
+    {% endif %}
+
+    <!-- Admin Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+        <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <span class="badge badge-primary">System Administrator</span>
+                <span style="width: 4px; height: 4px; background: var(--ac-border); border-radius: 50%;"></span>
+                <span style="font-size: 0.85rem; color: var(--ac-text-muted); font-weight: 600;">Global Nexus Oversight</span>
+            </div>
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.25rem;">System <span style="color: var(--ac-primary);">Command Center</span></h1>
+            <p style="color: var(--ac-text-muted); font-size: 1rem;">Managing <b>{{ users|length }} Active Identities</b> across the Ayurvedic ecosystem.</p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <form action="{{ url_for('toggle_maintenance') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% if config.get('MAINTENANCE_MODE') %}
+                <button type="submit" class="btn btn-primary" style="background: var(--ac-warning);">
+                    Resume Operations
+                </button>
+                {% else %}
+                <button type="submit" class="btn btn-outline">
+                    Enter Maintenance Mode
+                </button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="dashboard-grid" style="margin-bottom: 3rem;">
+        <div class="card stats-card">
+            <div class="stats-icon">🛡️</div>
+            <div>
+                <div style="font-size: 2rem; font-weight: 800;">{{ users|selectattr('is_2fa_enabled', 'equalto', True)|list|length }}</div>
+                <div style="font-size: 0.75rem; color: var(--ac-text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">MFA Protected</div>
+            </div>
+        </div>
+        <div class="card stats-card">
+            <div class="stats-icon" style="background: #fee2e2; color: var(--ac-danger);">📜</div>
+            <div>
+                <div style="font-size: 2rem; font-weight: 800;">{{ logs|length }}</div>
+                <div style="font-size: 0.75rem; color: var(--ac-text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Audit Events (24h)</div>
+            </div>
+        </div>
+        <div class="card stats-card">
+            <div class="stats-icon" style="background: #e0f2fe; color: var(--ac-info);">🌐</div>
+            <div>
+                <div style="font-size: 2rem; font-weight: 800;">99.9%</div>
+                <div style="font-size: 0.75rem; color: var(--ac-text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Network Health</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem;">
+        <!-- User Registry -->
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin-bottom: 0;">Identity Registry</h3>
+                <span class="badge badge-primary">Institutional Whitelist</span>
+            </div>
+            <div class="table-container card" style="padding: 0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User Information</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--ac-bg-main); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                        {% if user.role == 'Doctor' %}🩺{% elif user.role == 'Nurse' %}💉{% else %}💼{% endif %}
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 700; color: var(--ac-bg-dark);">{{ user.full_name }}</div>
+                                        <div style="font-size: 0.8rem; color: var(--ac-text-muted);">{{ user.email }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if user.is_2fa_enabled %}
+                                <span class="badge badge-primary">Protected</span>
+                                {% else %}
+                                <span class="badge badge-danger">Unvetted</span>
+                                {% endif %}
+                            </td>
+                            <td style="text-align: right;">
+                                <form action="{{ url_for('reset_2fa', user_id=user.id) }}" method="POST">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;" {% if not user.is_2fa_enabled %}disabled{% endif %}>
+                                        Reset MFA
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Audit Trail -->
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin-bottom: 0;">Audit Trail</h3>
+                <span class="badge badge-danger">Live Feed</span>
+            </div>
+            <div class="card" style="padding: 1.5rem; max-height: 600px; overflow-y: auto;">
+                {% for log in logs %}
+                <div style="padding: 1rem; border-radius: var(--ac-radius); background: var(--ac-bg-main); margin-bottom: 1rem; border-left: 4px solid {% if log.phi_accessed %}var(--ac-danger){% else %}var(--ac-primary){% endif %};">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                        <span style="font-weight: 700; font-size: 0.85rem; color: var(--ac-bg-dark);">{{ log.action }}</span>
+                        <span style="font-size: 0.7rem; color: var(--ac-text-muted);">{{ log.timestamp.strftime('%H:%M:%S') }}</span>
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--ac-text-muted); font-family: monospace;">
+                        {{ log.role }} • {{ log.ip_address }}
+                    </div>
+                    {% if log.phi_accessed %}
+                    <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--ac-danger); font-weight: 600;">
+                        PHI: {{ log.phi_accessed }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
